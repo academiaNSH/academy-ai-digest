@@ -12,3 +12,7 @@ env/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# локальные рабочие папки, не для сайта
+vk-bot/
+vk-nsh/

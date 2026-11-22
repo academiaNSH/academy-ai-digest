@@ -1,6 +1,7 @@
 /* Нейродайджест — вся логика страницы.
    Разделы: 1) шапка  2) появление блоков  3) фильтр карточек
-            4) прогресс чтения  5) уведомление о cookie                */
+            4) прогресс чтения  5) уведомление о cookie
+            6) копирование промптов                              */
 
 (function () {
   "use strict";
@@ -124,4 +125,44 @@
       });
     }
   }
+
+  /* 6. Кнопки «Копировать» у промптов ------------------------------------- */
+  var copyButtons = document.querySelectorAll("[data-copy]");
+
+  copyButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var text = button.getAttribute("data-copy") || "";
+
+      var done = function () {
+        button.textContent = "Скопировано";
+        button.classList.add("is-done");
+        window.setTimeout(function () {
+          button.textContent = "Копировать";
+          button.classList.remove("is-done");
+        }, 1600);
+      };
+
+      var fallback = function () {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (error) {
+          /* старый браузер — копирование недоступно */
+        }
+        document.body.removeChild(area);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
 })();

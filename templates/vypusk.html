@@ -68,7 +68,7 @@
           <p class="card__text">{{ section.p|truncate(150, true, '…') }}</p>
 
           <div class="card__meta">
-            <span class="card__level">{% if section.list %}Промпты внутри{% else %}Коротко{% endif %}</span>
+            <span class="card__level">{% if section.prompts %}Промпты внутри{% else %}Коротко{% endif %}</span>
           </div>
 
           <a class="card__btn" href="#shag-{{ loop.index }}">
@@ -122,6 +122,20 @@
                 <li>{{ point }}</li>
               {% endfor %}
             </ul>
+          {% endif %}
+          {% if section.prompts %}
+            {% for prompt in section.prompts %}
+              <div class="prompt">
+                {% if prompt.label %}
+                  <span class="prompt__label">{{ prompt.label }}</span>
+                {% endif %}
+                <p class="prompt__text">{{ prompt.text }}</p>
+                <button class="prompt__copy" type="button" data-copy="{{ prompt.text }}">Копировать</button>
+              </div>
+            {% endfor %}
+          {% endif %}
+          {% if section.note %}
+            <p class="prose__note">{{ section.note }}</p>
           {% endif %}
         </section>
       {% endfor %}

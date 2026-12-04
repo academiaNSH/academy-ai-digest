@@ -93,11 +93,10 @@
   </div>
 </div>
 
-{# Анонс выпуска 2 скрыт временно. Чтобы вернуть — раскомментировать блок.
 {% if issues %}
 <section class="section section--issue">
   <div class="shell">
-    {% for issue in issues %}
+    {% for issue in issues if issue.visible|default(true) %}
       <div class="issue-banner reveal">
         <div class="issue-banner__text">
           <span class="issue-banner__badge">Выпуск №{{ issue.number }} · {{ issue.date }}</span>
@@ -116,7 +115,6 @@
   </div>
 </section>
 {% endif %}
-#}
 
 <section class="section" id="cards">
   <div class="shell">

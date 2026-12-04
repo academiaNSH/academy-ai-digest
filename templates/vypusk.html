@@ -13,7 +13,7 @@
 
     <div class="hero__actions">
       <a class="btn btn--primary" href="#shagi">
-        К шагам
+        {{ issue.nav_label|default('К шагам', true) }}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6"/>
@@ -25,11 +25,11 @@
     <ul class="stats">
       <li>
         <strong>{{ issue.sections|length }}</strong>
-        <span>шагов</span>
+        <span>{{ issue.unit_plural|default('шагов', true) }}</span>
       </li>
       <li>
-        <strong>30</strong>
-        <span>секунд на шаг</span>
+        <strong>{{ issue.stat_value|default('30', true) }}</strong>
+        <span>{{ issue.stat_label|default('секунд на шаг', true) }}</span>
       </li>
       <li>
         <strong>0</strong>
@@ -44,7 +44,7 @@
     <div class="section__head">
       <div>
         <span class="eyebrow">По частям</span>
-        <h2 class="section__title">Шаги выпуска</h2>
+        <h2 class="section__title">{{ issue.sections_label|default('Шаги выпуска', true) }}</h2>
       </div>
       <p class="section__note">
         Каждый шаг — отдельное окошко. Откройте нужный или читайте выпуск целиком ниже.
@@ -60,7 +60,7 @@
           <div class="card__head">
             <span class="chip">
               <span class="chip__dot" aria-hidden="true"></span>
-              Шаг {{ loop.index }}
+              {{ issue.unit_label|default('Шаг', true) }} {{ loop.index }}
             </span>
           </div>
 

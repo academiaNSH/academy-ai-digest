@@ -10,7 +10,7 @@
     {% if prev_issue %}
       <a class="issues-nav__link" href="{% if prev_issue == 1 %}{{ url_for('index') }}{% else %}{{ url_for('vypusk', number=prev_issue) }}{% endif %}">
         <span class="issues-nav__arrow" aria-hidden="true">←</span>
-        <span>{% if prev_issue == 1 %}Выпуск 1 · Материалы{% else %}Выпуск {{ prev_issue }}{% endif %}</span>
+        <span>{% if prev_issue == 1 %}Выпуск 1{% else %}Выпуск {{ prev_issue }}{% endif %}</span>
       </a>
     {% else %}<span></span>{% endif %}
 
@@ -18,7 +18,7 @@
 
     {% if next_issue %}
       <a class="issues-nav__link issues-nav__link--next" href="{% if next_issue == 1 %}{{ url_for('index') }}{% else %}{{ url_for('vypusk', number=next_issue) }}{% endif %}">
-        <span>{% if next_issue == 1 %}Выпуск 1 · Материалы{% else %}Выпуск {{ next_issue }}{% endif %}</span>
+        <span>{% if next_issue == 1 %}Выпуск 1{% else %}Выпуск {{ next_issue }}{% endif %}</span>
         <span class="issues-nav__arrow" aria-hidden="true">→</span>
       </a>
     {% else %}<span></span>{% endif %}
@@ -114,7 +114,7 @@
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M11 18l-6-6 6-6"/>
       </svg>
-      Материалы выпуска 1
+      Выпуск 1
     </a>
 
     <header class="article__head">

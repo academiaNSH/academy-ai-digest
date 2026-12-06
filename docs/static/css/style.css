@@ -1112,6 +1112,10 @@ input:focus-visible {
   background: rgba(255, 255, 255, 0.7);
 }
 
+.issues-nav--top {
+  border-top: 0;
+}
+
 .issues-nav__inner {
   display: flex;
   align-items: center;

@@ -298,3 +298,17 @@ ISSUE_3 = {
 }
 
 ISSUES = {issue["number"]: issue for issue in (ISSUE_2, ISSUE_3)}
+
+# Порядок выпусков для переходов «предыдущий / следующий».
+ISSUE_ORDER = (1, 2, 3)
+
+
+def issue_neighbours(number):
+    """Возвращает номера соседних выпусков: (предыдущий, следующий)."""
+    order = list(ISSUE_ORDER)
+    if number not in order:
+        return None, None
+    index = order.index(number)
+    prev_number = order[index - 1] if index else None
+    next_number = order[index + 1] if index + 1 < len(order) else None
+    return prev_number, next_number

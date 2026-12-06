@@ -1105,6 +1105,73 @@ input:focus-visible {
   max-width: 24ch;
 }
 
+/* Переходы между выпусками */
+.issues-nav {
+  border-top: 1px solid #e2f1fb;
+  border-bottom: 1px solid #e2f1fb;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.issues-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.issues-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue-deep);
+  text-decoration: none;
+  transition: color 0.25s ease, gap 0.25s var(--ease);
+}
+
+.issues-nav__link:hover {
+  gap: 12px;
+  color: var(--blue);
+}
+
+.issues-nav__link--next {
+  justify-content: flex-end;
+}
+
+.issues-nav__arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.issues-nav__all {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(15, 73, 116, 0.25);
+  padding-bottom: 2px;
+}
+
+.issues-nav__all:hover {
+  color: var(--blue-deep);
+}
+
+@media (max-width: 640px) {
+  .issues-nav__inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .issues-nav__all {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}
+
 /* 10. Страница материала -------------------------------------------------- */
 .read-progress {
   position: fixed;

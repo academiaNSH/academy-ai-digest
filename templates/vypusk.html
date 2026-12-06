@@ -39,6 +39,28 @@
   </div>
 </section>
 
+{% if prev_issue or next_issue %}
+<nav class="issues-nav" aria-label="Другие выпуски">
+  <div class="shell issues-nav__inner">
+    {% if prev_issue %}
+      <a class="issues-nav__link" href="{% if prev_issue == 1 %}{{ url_for('index') }}{% else %}{{ url_for('vypusk', number=prev_issue) }}{% endif %}">
+        <span class="issues-nav__arrow" aria-hidden="true">←</span>
+        <span>{% if prev_issue == 1 %}Выпуск 1 · Материалы{% else %}Выпуск {{ prev_issue }}{% endif %}</span>
+      </a>
+    {% else %}<span></span>{% endif %}
+
+    <a class="issues-nav__all" href="{{ url_for('index') }}#cards">Все выпуски</a>
+
+    {% if next_issue %}
+      <a class="issues-nav__link issues-nav__link--next" href="{% if next_issue == 1 %}{{ url_for('index') }}{% else %}{{ url_for('vypusk', number=next_issue) }}{% endif %}">
+        <span>{% if next_issue == 1 %}Выпуск 1 · Материалы{% else %}Выпуск {{ next_issue }}{% endif %}</span>
+        <span class="issues-nav__arrow" aria-hidden="true">→</span>
+      </a>
+    {% else %}<span></span>{% endif %}
+  </div>
+</nav>
+{% endif %}
+
 <section class="section section--steps" id="shagi">
   <div class="shell">
     <div class="section__head">

@@ -11,7 +11,7 @@
 from flask import Flask, render_template
 
 from materials import CATEGORIES, MATERIALS
-from issues import ISSUES
+from issues import ISSUES, issue_neighbours
 from typography import typograph_html
 
 app = Flask(__name__)
@@ -61,7 +61,10 @@ def vypusk(number):
     issue = ISSUES.get(number)
     if issue is None:
         return render_template("404.html"), 404
-    return render_template("vypusk.html", issue=issue)
+    prev_issue, next_issue = issue_neighbours(number)
+    return render_template(
+        "vypusk.html", issue=issue, prev_issue=prev_issue, next_issue=next_issue
+    )
 
 
 @app.errorhandler(404)

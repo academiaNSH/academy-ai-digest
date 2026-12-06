@@ -16,7 +16,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from materials import CATEGORIES, MATERIALS
-from issues import ISSUES
+from issues import ISSUES, issue_neighbours
 from typography import typograph_html
 
 ROOT = Path(__file__).parent
@@ -76,7 +76,14 @@ def main():
         )
 
     for number, issue in ISSUES.items():
-        pages[f"vypusk-{number}.html"] = render(env, "vypusk.html", issue=issue)
+        prev_issue, next_issue = issue_neighbours(number)
+        pages[f"vypusk-{number}.html"] = render(
+            env,
+            "vypusk.html",
+            issue=issue,
+            prev_issue=prev_issue,
+            next_issue=next_issue,
+        )
 
     for name, html in pages.items():
         (OUT / name).write_text(typograph_html(html), encoding="utf-8")
